@@ -557,4 +557,26 @@ class ClassSpecTests {
       )
     )
   }
+
+  @Test
+  @DisplayName("Adds the 'nonisolated' modifier to 'struct'")
+  fun testNonIsolatedModifierToStruct() {
+    val testClass = TypeSpec.structBuilder("Test")
+      .addModifiers(Modifier.PACKAGE, Modifier.NONISOLATED)
+      .build()
+
+    val out = StringWriter()
+    testClass.emit(CodeWriter(out))
+
+    assertThat(
+      out.toString(),
+      equalTo(
+        """
+            package nonisolated struct Test {
+            }
+
+        """.trimIndent()
+      )
+    )
+  }
 }

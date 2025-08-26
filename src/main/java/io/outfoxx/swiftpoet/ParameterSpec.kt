@@ -102,7 +102,7 @@ class ParameterSpec private constructor(
 
     fun addModifiers(modifiers: Iterable<Modifier>) = apply {
       modifiers.forEach { it.checkTarget(Modifier.Target.PARAMETER) }
-      requireNoneOrOneOf(setOf(Modifier.OPEN, Modifier.PUBLIC, Modifier.PRIVATE, Modifier.FILEPRIVATE, Modifier.INTERNAL))
+      requireNoneOrOneOf(setOf(Modifier.OPEN, Modifier.PUBLIC, Modifier.PRIVATE, Modifier.FILEPRIVATE, Modifier.INTERNAL, Modifier.PACKAGE))
       this.modifiers += modifiers
     }
 

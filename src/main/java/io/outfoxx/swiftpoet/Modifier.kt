@@ -26,6 +26,9 @@ enum class Modifier(
   PRIVATE("private", Target.CLASS, Target.FUNCTION, Target.PROPERTY),
   FILEPRIVATE("fileprivate", Target.CLASS, Target.FUNCTION, Target.PROPERTY),
   INTERNAL("internal", Target.CLASS, Target.FUNCTION, Target.PROPERTY),
+  PACKAGE("package", Target.CLASS, Target.FUNCTION, Target.PROPERTY),
+
+  NONISOLATED("nonisolated", Target.CLASS, Target.FUNCTION, Target.PROPERTY),
 
   CLASS("class", Target.FUNCTION, Target.PROPERTY),
   STATIC("static", Target.FUNCTION, Target.PROPERTY),

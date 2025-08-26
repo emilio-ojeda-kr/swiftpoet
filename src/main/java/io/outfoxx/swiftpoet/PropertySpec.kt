@@ -23,6 +23,7 @@ import io.outfoxx.swiftpoet.FunctionSpec.Companion.SETTER
 import io.outfoxx.swiftpoet.FunctionSpec.Companion.WILL_SET
 import io.outfoxx.swiftpoet.Modifier.FILEPRIVATE
 import io.outfoxx.swiftpoet.Modifier.INTERNAL
+import io.outfoxx.swiftpoet.Modifier.PACKAGE
 import io.outfoxx.swiftpoet.Modifier.OPEN
 import io.outfoxx.swiftpoet.Modifier.PRIVATE
 import io.outfoxx.swiftpoet.Modifier.PUBLIC
@@ -175,6 +176,7 @@ class PropertySpec private constructor(
         modifier.isOneOf(
           OPEN,
           PUBLIC,
+          PACKAGE,
           INTERNAL,
           FILEPRIVATE,
           PRIVATE

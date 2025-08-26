@@ -361,4 +361,26 @@ class EnumSpecTests {
       )
     )
   }
+
+  @Test
+  @DisplayName("Adds the 'nonisolated' modifier to 'enum'")
+  fun testNonIsolatedModifierToEnum() {
+    val testClass = TypeSpec.enumBuilder("Test")
+      .addModifiers(Modifier.PACKAGE, Modifier.NONISOLATED)
+      .build()
+
+    val out = StringWriter()
+    testClass.emit(CodeWriter(out))
+
+    assertThat(
+      out.toString(),
+      equalTo(
+        """
+            package nonisolated enum Test {
+            }
+
+        """.trimIndent()
+      )
+    )
+  }
 }
